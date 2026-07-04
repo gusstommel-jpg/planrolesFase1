@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Batalla · Roles de Canela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dough:#FFF3E0;
+    --cream:#FFFCF5;
+    --cinnamon:#7A3D22;
+    --cinnamon-soft:#A8613F;
+    --ink:#4A2716;
+    --glaze:#F5852B;
+    --sugar:#FFC02E;
+    --berry:#FF4D6D;
+    --mint:#17B890;
+    --line:#EAD6BC;
+    --shadow:rgba(122,61,34,.14);
+    --font-display:'Fredoka',system-ui,sans-serif;
+    --font-body:'Nunito',system-ui,sans-serif;
+    --font-hand:'Caveat',cursive;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 50% -200px, #FFE7C2 0%, rgba(255,231,194,0) 60%),
+      var(--dough);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-weight:600;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:26px 18px 80px}
+
+  /* ---------- Header ---------- */
+  .masthead{text-align:center;margin:8px 0 28px}
+  .kicker{
+    font-family:var(--font-hand);
+    color:var(--berry);
+    font-size:1.5rem;
+    transform:rotate(-3deg);
+    display:inline-block;
+    margin-bottom:2px;
+  }
+  h1.title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.3rem,9vw,3.4rem);
+    line-height:.95;
+    color:var(--cinnamon);
+    margin:.1em 0 .15em;
+    letter-spacing:-.5px;
+  }
+  h1.title span{color:var(--glaze)}
+  .subtitle{color:var(--cinnamon-soft);font-size:1rem;max-width:34ch;margin:0 auto}
+
+  /* ---------- North / goal ---------- */
+  .north{
+    background:linear-gradient(160deg,#4E2415,#7A3D22);
+    color:#FFF3E0;
+    border-radius:28px;
+    padding:26px 22px 24px;
+    margin:0 0 30px;
+    box-shadow:0 18px 40px -18px rgba(78,36,21,.7);
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+  }
+  .north-eyebrow{
+    font-family:var(--font-display);
+    letter-spacing:3px;
+    font-size:.72rem;
+    text-transform:uppercase;
+    color:var(--sugar);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .spiral-wrap{position:relative;width:210px;height:210px;margin:0 auto 6px}
+  .spiral-wrap svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+  .spiral-track{fill:none;stroke:rgba(255,243,224,.14);stroke-width:9;stroke-linecap:round}
+  .spiral-fill{
+    fill:none;stroke:url(#glazeGrad);stroke-width:9;stroke-linecap:round;
+    transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1);
+  }
+  .spiral-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+  }
+  .roll-count{font-family:var(--font-display);font-weight:700;font-size:2.7rem;line-height:1;color:#fff}
+  .roll-of{font-size:.85rem;color:var(--sugar);font-weight:700;margin-top:2px}
+  .roll-label{font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:rgba(255,243,224,.7);margin-top:3px}
+
+  .counter-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px}
+  .cbtn{
+    font-family:var(--font-display);font-weight:600;
+    border:none;cursor:pointer;border-radius:999px;
+    padding:9px 15px;font-size:.95rem;color:var(--cinnamon);
+    background:var(--sugar);box-shadow:0 4px 0 #D99A15;
+    transition:transform .08s, box-shadow .08s;
+  }
+  .cbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #D99A15}
+  .cbtn.minus{background:#EBD9C4;box-shadow:0 4px 0 #C9B49A}
+  .cbtn.minus:active{box-shadow:0 1px 0 #C9B49A}
+  .north-remaining{font-size:.9rem;color:rgba(255,243,224,.85);margin-top:6px}
+  .north-remaining b{color:var(--sugar)}
+
+  /* ---------- Section labels ---------- */
+  .eje-intro{text-align:center;margin:0 0 18px}
+  .eje-intro .hand{font-family:var(--font-hand);color:var(--cinnamon-soft);font-size:1.35rem}
+  .eje-intro .parallel{font-size:.78rem;letter-spacing:1px;text-transform:uppercase;color:var(--glaze);font-weight:800}
+
+  /* ---------- Eje cards ---------- */
+  .eje{
+    background:var(--cream);
+    border:2px solid var(--line);
+    border-radius:24px;
+    padding:20px 20px 22px;
+    margin:0 0 20px;
+    box-shadow:0 14px 30px -20px var(--shadow);
+    position:relative;
+  }
+  .eje-top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .eje-emoji{
+    font-size:1.7rem;width:50px;height:50px;flex:none;
+    display:grid;place-items:center;border-radius:16px;
+  }
+  .eje--producto .eje-emoji{background:#FFE7CE}
+  .eje--redes .eje-emoji{background:#FFDCE4}
+  .eje--ventas .eje-emoji{background:#D2F4E9}
+  .eje-name{font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--cinnamon);line-height:1}
+  .eje-tag{font-size:.72rem;font-weight:800;color:var(--cinnamon-soft);text-transform:uppercase;letter-spacing:.5px}
+  .eje--producto .eje-name{color:#C25A1E}
+  .eje--redes .eje-name{color:var(--berry)}
+  .eje--ventas .eje-name{color:#0E9E7E}
+
+  .objetivo{font-size:1.02rem;color:var(--ink);margin:10px 0 4px;font-weight:700}
+
+  .porque{margin:10px 0 2px;padding-left:12px;border-left:3px solid var(--line)}
+  .porque b{display:block;font-family:var(--font-display);font-weight:600;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+  .porque p{margin:0;font-size:.9rem;font-weight:600;color:var(--cinnamon-soft);line-height:1.45}
+  .eje--producto .porque{border-color:#F0C79E}.eje--producto .porque b{color:#C25A1E}
+  .eje--redes .porque{border-color:#FBC7D3}.eje--redes .porque b{color:var(--berry)}
+  .eje--ventas .porque{border-color:#BEE7D8}.eje--ventas .porque b{color:#0E9E7E}
+
+  /* Regla de oro stamp */
+  .stamp{
+    font-family:var(--font-hand);
+    font-size:1.35rem;font-weight:700;
+    color:var(--berry);
+    border:2.5px dashed var(--berry);
+    border-radius:14px;
+    padding:8px 14px;margin:12px 0 4px;
+    text-align:center;
+    transform:rotate(-1.2deg);
+    background:#FFF4F6;
+  }
+
+  /* Checklist */
+  ul.check{list-style:none;padding:0;margin:14px 0 6px}
+  ul.check li{margin:0 0 8px}
+  .task{
+    display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
+    background:#FFF9F0;border:1.5px solid var(--line);border-radius:14px;
+    padding:11px 13px;cursor:pointer;font:inherit;color:var(--ink);
+    transition:background .15s,border-color .15s;
+  }
+  .task:hover{background:#FFF3E4}
+  .box{
+    flex:none;width:22px;height:22px;border-radius:7px;margin-top:1px;
+    border:2px solid var(--cinnamon-soft);background:#fff;
+    display:grid;place-items:center;transition:.15s;
+  }
+  .box svg{width:13px;height:13px;opacity:0;transform:scale(.5);transition:.15s}
+  .task-txt{font-size:.95rem;font-weight:600;line-height:1.35}
+  .task.done{background:#EFF9F2;border-color:#BEE7CE}
+  .task.done .box{background:var(--mint);border-color:var(--mint)}
+  .task.done .box svg{opacity:1;transform:scale(1);stroke:#fff}
+  .task.done .task-txt{text-decoration:line-through;color:#8FA896}
+
+  .listo{
+    display:flex;gap:8px;align-items:flex-start;
+    margin-top:14px;padding:12px 14px;border-radius:14px;
+    background:#FFF6E4;border:1.5px dashed var(--sugar);
+    font-size:.92rem;color:var(--cinnamon);
+  }
+  .listo b{display:block;font-family:var(--font-display);font-weight:600;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--glaze)}
+
+  /* Sprint tracker */
+  .sprint{margin:14px 0 4px;background:#EBFBF4;border:1.5px solid #BEE7D8;border-radius:16px;padding:14px 15px}
+  .sprint-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .sprint-title{font-family:var(--font-display);font-weight:600;color:#0E9E7E;font-size:1.05rem}
+  .sprint-note{font-family:var(--font-hand);color:var(--cinnamon-soft);font-size:1.15rem}
+  .sprint-nums{display:flex;align-items:baseline;gap:6px;margin:8px 0 2px}
+  .sprint-cur{font-family:var(--font-display);font-weight:700;font-size:2rem;color:#0E9E7E}
+  .sprint-goal{color:var(--cinnamon-soft);font-weight:700}
+  .bar{height:12px;border-radius:999px;background:#CFEEE1;overflow:hidden;margin:8px 0}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint),#0E9E7E);transition:width .6s cubic-bezier(.22,1,.36,1)}
+  .sprint-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+  .sbtn{font-family:var(--font-display);font-weight:600;border:none;cursor:pointer;border-radius:999px;padding:7px 13px;font-size:.9rem;background:var(--mint);color:#063f31;box-shadow:0 3px 0 #0E9E7E}
+  .sbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #0E9E7E}
+  .sbtn.ghost{background:#DDF3EA;color:#0E9E7E;box-shadow:0 3px 0 #BEE7D8}
+  .sprint-done{font-family:var(--font-hand);font-size:1.3rem;color:#0E9E7E;margin-top:4px;display:none}
+  .sprint.hit .sprint-done{display:block}
+
+  /* ---------- Quality lock ---------- */
+  .lock{
+    background:linear-gradient(160deg,#2A1810,#5A2C18);
+    color:#FFF3E0;border-radius:24px;padding:24px 22px;margin:8px 0 34px;
+    box-shadow:0 16px 34px -20px rgba(42,24,16,.9);
+  }
+  .lock-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .lock-ico{font-size:1.8rem}
+  .lock-title{font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--sugar)}
+  .lock p{margin:0 0 14px;color:rgba(255,243,224,.9);font-size:.95rem}
+  .cond{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:13px;background:rgba(255,243,224,.07);margin-bottom:9px;border:1px solid rgba(255,243,224,.12)}
+  .cond .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--sugar);display:grid;place-items:center;margin-top:1px}
+  .cond .dot svg{width:12px;height:12px;opacity:0;transition:.2s;stroke:#2A1810}
+  .cond.met{background:rgba(255,192,46,.16);border-color:var(--sugar)}
+  .cond.met .dot{background:var(--sugar)}
+  .cond.met .dot svg{opacity:1}
+  .cond-txt{font-size:.92rem;color:#FFF3E0}
+  .cond--manual{cursor:pointer}
+  .unlocked-banner{
+    display:none;text-align:center;margin-top:16px;padding:16px;
+    border-radius:16px;background:linear-gradient(120deg,var(--berry),var(--glaze),var(--sugar));
+    color:#3a1200;font-family:var(--font-display);font-weight:700;font-size:1.25rem;
+  }
+  .lock.open .unlocked-banner{display:block;animation:pop .5s cubic-bezier(.22,1.4,.4,1)}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* ---------- Dreams ---------- */
+  .dreams{text-align:center}
+  .dreams h2{font-family:var(--font-display);font-weight:600;color:var(--cinnamon-soft);font-size:1.4rem;margin:0 0 2px}
+  .dreams .later{font-family:var(--font-hand);color:var(--berry);font-size:1.3rem;margin-bottom:14px}
+  .dream-chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+  .chip{background:#fff;border:1.5px dashed var(--cinnamon-soft);color:var(--cinnamon-soft);border-radius:999px;padding:8px 15px;font-size:.9rem;font-weight:700;opacity:.85}
+
+  footer{text-align:center;margin-top:30px;color:var(--cinnamon-soft);font-family:var(--font-hand);font-size:1.25rem}
+
+  :focus-visible{outline:3px solid var(--berry);outline-offset:2px;border-radius:8px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="masthead">
+    <div class="kicker">nuestro plan de batalla</div>
+    <h1 class="title">Roles de <span>Canela</span></h1>
+    <p class="subtitle">Pocos objetivos. Muy claros. Un paso a la vez, hasta que la gente se vuelva loca.</p>
+  </header>
+
+  <!-- EL NORTE -->
+  <section class="north" aria-label="La meta grande">
+    <div class="north-eyebrow">El Norte 🧭</div>
+    <div class="spiral-wrap">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="glazeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFC02E"/>
+            <stop offset="1" stop-color="#F5852B"/>
+          </linearGradient>
+        </defs>
+        <path id="spiralTrack" class="spiral-track"/>
+        <path id="spiralFill" class="spiral-fill"/>
+      </svg>
+      <div class="spiral-center">
+        <div class="roll-count" id="rollCount">0</div>
+        <div class="roll-of">de 1,000</div>
+        <div class="roll-label">roles vendidos</div>
+      </div>
+    </div>
+    <div class="counter-btns">
+      <button class="cbtn minus" data-add="-1" aria-label="Quitar un rol">−1</button>
+      <button class="cbtn" data-add="1">+1</button>
+      <button class="cbtn" data-add="6">+6</button>
+      <button class="cbtn" data-add="12">+12</button>
+      <button class="cbtn" data-add="25">+25</button>
+    </div>
+    <div class="north-remaining" id="remaining"></div>
+  </section>
+
+  <!-- EJES INTRO -->
+  <div class="eje-intro">
+    <div class="parallel">Los 3 ejes · van de la mano</div>
+    <div class="hand">todos girando al mismo tiempo</div>
+  </div>
+
+  <!-- EJE 1: PRODUCTO -->
+  <section class="eje eje--producto" data-eje="producto">
+    <div class="eje-top">
+      <div class="eje-emoji">🌀</div>
+      <div>
+        <div class="eje-name">Producto</div>
+        <div class="eje-tag">Producción: mamá Suliana 👑</div>
+      </div>
+    </div>
+    <p class="objetivo">Un rol base estelar, consistente y que la gente añore.</p>
+    <div class="porque"><b>Por qué</b><p>Es la base de TODO. Si el rol no es predecible y delicioso, ni las redes ni las ventas aguantan. Aquí se pica piedra hasta la "perfección" —según nosotros y el feedback de la gente.</p></div>
+    <div class="stamp">Si un rol no sale bueno, NO se vende. Punto.</div>
+    <ul class="check">
+      <li>Hacer la lista del equipo (horno nuevo, fermentadora, moldes…) para que papá vea los fondos</li>
+      <li>Estandarizar la receta base: misma cada vez</li>
+      <li>Probar variables: textura, tamaño, fermentación en frío</li>
+      <li>Buscar un curso de panadería o de rellenos</li>
+      <li>Vender las pruebas buenas para financiar el resto</li>
+    </ul>
+    <div class="listo"><span>✅</span><span><b>Listo cuando</b>La receta base y sus variables son repetibles y pasan el estándar.</span></div>
+  </section>
+
+  <!-- EJE 2: REDES -->
+  <section class="eje eje--redes" data-eje="redes">
+    <div class="eje-top">
+      <div class="eje-emoji">🎬</div>
+      <div>
+        <div class="eje-name">Redes</div>
+        <div class="eje-tag">A cargo: la crack del contenido</div>
+      </div>
+    </div>
+    <p class="objetivo">Contar el viaje y volver a la gente FANS, no clientes.</p>
+    <div class="porque"><b>Por qué</b><p>Todavía no vendemos marca: construimos audiencia. Mostrar el proceso real —retos, familia, miedos que se van quitando— crea fans que ya nos esperan el día del lanzamiento. Eso no se compra.</p></div>
+    <ul class="check">
+      <li>Abrir IG + TikTok con @ genérico (la marca real se guarda para el lanzamiento)</li>
+      <li>Definir la estrategia: el proceso real — retos, miedos, familia, hermanos, clientes</li>
+      <li>Publicar constante, con edición pero sin alocarse</li>
+      <li>Conseguir lo básico si hace falta: micrófono, tripié</li>
+      <li>Pedir consejo a los mentores (Víctor, Toro)</li>
+    </ul>
+    <div class="listo"><span>✅</span><span><b>Listo cuando</b>Hay ritmo constante y una comunidad que nos sigue el viaje.</span></div>
+  </section>
+
+  <!-- EJE 3: VENTAS -->
+  <section class="eje eje--ventas" data-eje="ventas">
+    <div class="eje-top">
+      <div class="eje-emoji">🔥</div>
+      <div>
+        <div class="eje-name">Ventas</div>
+        <div class="eje-tag">Todos. Sin miedo a vender.</div>
+      </div>
+    </div>
+    <p class="objetivo">Vender, cumplir metas y ahorrar TODA la ganancia.</p>
+    <div class="porque"><b>Por qué</b><p>Vender desde el día uno financia el producto y entrena a los niños a perder el miedo. Cada venta es contenido y prueba de que esto funciona; los números que suben crean FOMO y disciplina.</p></div>
+
+    <div class="sprint" id="sprint">
+      <div class="sprint-head">
+        <div class="sprint-title">Sprint de la semana</div>
+        <div class="sprint-note">meta, no ley 😉</div>
+      </div>
+      <div class="sprint-nums">
+        <span class="sprint-cur" id="sprintCur">0</span>
+        <span class="sprint-goal">/ 100 roles</span>
+      </div>
+      <div class="bar"><i id="sprintBar"></i></div>
+      <div class="sprint-btns">
+        <button class="sbtn" data-week="5">+5</button>
+        <button class="sbtn" data-week="10">+10</button>
+        <button class="sbtn" data-week="25">+25</button>
+        <button class="sbtn ghost" id="weekReset">Nueva semana</button>
+      </div>
+      <div class="sprint-done">¡Semana cumplida! 🎉</div>
+    </div>
+
+    <ul class="check">
+      <li>Vender a familia, amigos y seguidores</li>
+      <li>Probar pop-ups: casa, alguna zona, hasta la cajuela del coche</li>
+      <li>Evaluar plataformas de entrega</li>
+      <li>Ponerse la meta de la semana y trabajarla</li>
+      <li>Ahorrar cada peso ganado</li>
+    </ul>
+    <div class="listo"><span>✅</span><span><b>Listo cuando</b>Hay cadencia de venta semanal sostenida.</span></div>
+  </section>
+
+  <!-- CANDADO DE CALIDAD -->
+  <section class="lock" id="lock">
+    <div class="lock-top">
+      <span class="lock-ico" id="lockIco">🔒</span>
+      <span class="lock-title">Modo Lanzamiento</span>
+    </div>
+    <p>Se desbloquea cuando cumplimos las dos cosas. Ahí —y solo ahí— tocamos la marca real, el branding, el local y los sueños.</p>
+
+    <div class="cond" id="condRolls">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>
+      <span class="cond-txt">Llegar a <b>1,000 roles vendidos</b></span>
+    </div>
+    <div class="cond cond--manual" id="condQuality" role="button" tabindex="0" aria-pressed="false">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>
+      <span class="cond-txt">Vender <b>de forma consistente</b> sin que salga un solo rol que no pase el estándar <em style="opacity:.7">(toca para marcar)</em></span>
+    </div>
+
+    <div class="unlocked-banner">🚀 ¡MODO LANZAMIENTO DESBLOQUEADO!</div>
+  </section>
+
+  <!-- SUEÑOS -->
+  <section class="dreams">
+    <h2>Los sueños</h2>
+    <div class="later">esto viene DESPUÉS · hoy solo se sueña 🌙</div>
+    <div class="dream-chips">
+      <span class="chip">Lanzar la marca real</span>
+      <span class="chip">Viaje de benchmark</span>
+      <span class="chip">Local propio</span>
+      <span class="chip">Vender miles</span>
+      <span class="chip">Sabores y toppings nuevos</span>
+    </div>
+  </section>
+
+  <footer>picar piedra desde el arranque 💪</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "planBatallaRoles_v1";
+  var GOAL = 1000, WEEK_GOAL = 100;
+
+  var state = { rolls:0, week:0, quality:false, tasks:{} };
+  try{
+    var saved = localStorage.getItem(KEY);
+    if(saved){ state = Object.assign(state, JSON.parse(saved)); }
+  }catch(e){ /* memoria local no disponible: seguimos en la sesión */ }
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  /* ----- Build the cinnamon-roll spiral path ----- */
+  var track = document.getElementById("spiralTrack");
+  var fill  = document.getElementById("spiralFill");
+  (function buildSpiral(){
+    var cx=100, cy=100, turns=3.6, pts=[];
+    var maxR=86, minR=10, steps=420;
+    for(var i=0;i<=steps;i++){
+      var t=i/steps;
+      var ang=t*turns*2*Math.PI;
+      var r=minR+(maxR-minR)*t;
+      pts.push((cx+r*Math.cos(ang)).toFixed(2)+","+(cy+r*Math.sin(ang)).toFixed(2));
+    }
+    var d="M"+pts.join(" L");
+    track.setAttribute("d",d);
+    fill.setAttribute("d",d);
+  })();
+  var LEN = fill.getTotalLength();
+  fill.style.strokeDasharray = LEN;
+  fill.style.strokeDashoffset = LEN;
+
+  /* ----- Refs ----- */
+  var rollCount=document.getElementById("rollCount");
+  var remaining=document.getElementById("remaining");
+  var sprintCur=document.getElementById("sprintCur");
+  var sprintBar=document.getElementById("sprintBar");
+  var sprintBox=document.getElementById("sprint");
+  var lock=document.getElementById("lock");
+  var lockIco=document.getElementById("lockIco");
+  var condRolls=document.getElementById("condRolls");
+  var condQuality=document.getElementById("condQuality");
+
+  function fmt(n){ return n.toLocaleString("es-MX"); }
+
+  function render(){
+    // North spiral
+    var frac=Math.max(0,Math.min(1,state.rolls/GOAL));
+    fill.style.strokeDashoffset = LEN*(1-frac);
+    rollCount.textContent=fmt(state.rolls);
+    var left=Math.max(0,GOAL-state.rolls);
+    remaining.innerHTML = left>0
+      ? "Faltan <b>"+fmt(left)+"</b> para desbloquear el Modo Lanzamiento"
+      : "🎉 <b>¡Llegamos a los 1,000!</b>";
+
+    // Sprint
+    var wfrac=Math.max(0,Math.min(1,state.week/WEEK_GOAL));
+    sprintCur.textContent=fmt(state.week);
+    sprintBar.style.width=(wfrac*100)+"%";
+    sprintBox.classList.toggle("hit", state.week>=WEEK_GOAL);
+
+    // Lock conditions
+    var rollsMet=state.rolls>=GOAL;
+    condRolls.classList.toggle("met",rollsMet);
+    condQuality.classList.toggle("met",state.quality);
+    condQuality.setAttribute("aria-pressed", state.quality?"true":"false");
+    var open=rollsMet && state.quality;
+    lock.classList.toggle("open",open);
+    lockIco.textContent=open?"🔓":"🔒";
+
+    // Tasks
+    document.querySelectorAll(".task").forEach(function(t){
+      t.classList.toggle("done", !!state.tasks[t.dataset.id]);
+      var i=t.querySelector(".task-txt");
+    });
+  }
+
+  /* ----- North counter ----- */
+  document.querySelectorAll("[data-add]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.rolls=Math.max(0,state.rolls+parseInt(b.dataset.add,10));
+      save(); render();
+    });
+  });
+
+  /* ----- Sprint ----- */
+  document.querySelectorAll("[data-week]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.week=Math.max(0,state.week+parseInt(b.dataset.week,10));
+      save(); render();
+    });
+  });
+  document.getElementById("weekReset").addEventListener("click",function(){
+    state.week=0; save(); render();
+  });
+
+  /* ----- Quality condition ----- */
+  function toggleQuality(){ state.quality=!state.quality; save(); render(); }
+  condQuality.addEventListener("click",toggleQuality);
+  condQuality.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleQuality(); }
+  });
+
+  /* ----- Build checklists as buttons ----- */
+  var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+  document.querySelectorAll("ul.check").forEach(function(ul){
+    var eje=ul.closest(".eje").dataset.eje;
+    Array.prototype.slice.call(ul.children).forEach(function(li,idx){
+      var txt=li.textContent.trim();
+      var id=eje+"-"+idx;
+      li.innerHTML='<button class="task" type="button" data-id="'+id+'">'+
+        '<span class="box">'+CHECK_SVG+'</span>'+
+        '<span class="task-txt">'+txt+'</span></button>';
+      li.querySelector(".task").addEventListener("click",function(){
+        state.tasks[id]=!state.tasks[id];
+        save(); render();
+      });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
